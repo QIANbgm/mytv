@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <item type="layout" name="item_user_hot_vod">@layout/item_grid</item>
+</resources>

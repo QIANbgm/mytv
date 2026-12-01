@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:state_activated="true"><shape><solid android:color="#D9B987"/><corners android:radius="2dp"/></shape></item>
+    <item android:drawable="@android:color/transparent"/>
+</selector>

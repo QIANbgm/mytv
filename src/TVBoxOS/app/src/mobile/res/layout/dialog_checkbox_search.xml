@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:id="@+id/root"
+    android:orientation="vertical"
+    android:padding="16dp"
+    android:background="#1A1B1D">
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:textSize="20sp"
+        android:textColor="#F3EFE8"
+        android:textStyle="bold"
+        android:text="选择搜索源" />
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:layout_marginTop="8dp">
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="46dp"
+            android:id="@+id/checkAll"
+            android:gravity="center"
+            android:paddingLeft="14dp"
+            android:paddingRight="14dp"
+            android:textSize="15sp"
+            android:textColor="#D9BE92"
+            android:background="@drawable/phone_search_surface"
+            android:focusable="true"
+            android:text="全选" />
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="46dp"
+            android:id="@+id/clearAll"
+            android:gravity="center"
+            android:paddingLeft="14dp"
+            android:paddingRight="14dp"
+            android:textSize="15sp"
+            android:textColor="#D9BE92"
+            android:background="@drawable/phone_search_surface"
+            android:focusable="true"
+            android:layout_marginLeft="6dp"
+            android:text="全不选" />
+    </LinearLayout>
+    <com.owen.tvrecyclerview.widget.TvRecyclerView
+        android:layout_width="match_parent"
+        android:layout_height="280dp"
+        android:id="@+id/mGridView" />
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="46dp"
+        android:id="@android:id/button1"
+        android:gravity="center"
+        android:paddingLeft="14dp"
+        android:paddingRight="14dp"
+        android:textSize="15sp"
+        android:textColor="#1C1B1A"
+        android:background="@drawable/phone_search_action"
+        android:focusable="true"
+        android:layout_gravity="end"
+        android:text="完成" />
+</LinearLayout>

@@ -1,0 +1,8 @@
+<resources>
+    <style name="MyTVPhoneTheme" parent="AppTheme.NoActionBar">
+        <item name="android:windowFullscreen">false</item>
+        <item name="android:windowBackground">#161719</item>
+        <item name="android:statusBarColor">#161719</item>
+        <item name="android:navigationBarColor">#161719</item>
+    </style>
+</resources>

@@ -1,0 +1,11 @@
+{
+  "name": "mytv-backend",
+  "version": "1.3.0",
+  "private": true,
+  "description": "MyTV 客户端配置维护后端",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test test/*.test.js"
+  }
+}

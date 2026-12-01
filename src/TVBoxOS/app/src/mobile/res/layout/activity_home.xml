@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent" android:layout_height="match_parent"
+    android:background="#161719" android:orientation="vertical">
+    <LinearLayout android:id="@+id/topLayout" android:layout_width="match_parent"
+        android:layout_height="66dp" android:gravity="center_vertical"
+        android:paddingLeft="18dp" android:paddingRight="18dp">
+        <TextView android:layout_width="0dp" android:layout_weight="1"
+            android:layout_height="wrap_content" android:text="我的影视" android:textSize="27sp"
+            android:textStyle="bold" android:textColor="#F4EFE7"/>
+        <TextView android:id="@+id/tvName" android:layout_width="wrap_content"
+            android:layout_height="40dp" android:maxWidth="155dp" android:singleLine="true"
+            android:ellipsize="end" android:gravity="center" android:paddingLeft="13dp"
+            android:paddingRight="13dp" android:background="@drawable/mobile_source_surface"
+            android:text="切换片源" android:textSize="13sp" android:textColor="#E5CBA2"/>
+        <TextView android:id="@+id/tvDate" android:layout_width="wrap_content"
+            android:layout_height="wrap_content" android:visibility="gone"/>
+    </LinearLayout>
+    <LinearLayout android:id="@+id/contentLayout" android:layout_width="match_parent"
+        android:layout_height="0dp" android:layout_weight="1" android:orientation="vertical">
+        <com.owen.tvrecyclerview.widget.TvRecyclerView android:id="@+id/mGridView"
+            android:layout_width="match_parent" android:layout_height="44dp"
+            android:clipToPadding="false" android:paddingLeft="12dp" android:paddingRight="12dp"
+            app:tv_selectedItemIsCentered="false"/>
+        <com.github.tvbox.osc.ui.tv.widget.NoScrollViewPager android:id="@+id/mViewPager"
+            android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1"/>
+    </LinearLayout>
+</LinearLayout>

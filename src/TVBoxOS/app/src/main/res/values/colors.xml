@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- ===== 高级感 · 石墨香槟金主题 =====
+         底色: 近黑石墨; 唯一点缀色: 香槟金; 文字: 暖白。
+         克制用色，焦点只用金色描边 + 极淡金色底，电视上清晰可辨。 -->
+
+    <!-- 底色层 -->
+    <color name="surface_base">#FF0E0E10</color>
+    <color name="surface_card">#FF1A1A1E</color>
+    <color name="surface_raised">#FF242428</color>
+
+    <!-- 香槟金 -->
+    <color name="accent_gold">#FFD4B483</color>
+    <color name="accent_gold_light">#FFE6C99A</color>
+    <color name="accent_gold_deep">#FFA8875A</color>
+
+    <!-- 中性辅助色（次要按钮 / 角标） -->
+    <color name="neutral_slate">#FF3A3F4A</color>
+    <color name="neutral_bronze">#FF7A6449</color>
+    <color name="neutral_graphite">#FF3A3936</color>
+
+    <!-- 焦点 -->
+    <color name="focus_stroke">#FFE6C99A</color>
+    <color name="focus_fill">#26D4B483</color>
+    <color name="focus_fill_strong">#4DD4B483</color>
+
+    <!-- ===== 以下为原有颜色名（布局在引用），只换值 ===== -->
+    <color name="color_6200EE">#FFA8875A</color>
+    <color name="color_3700B3">#FF0E0E10</color>
+    <color name="color_03DAC5">#FFD4B483</color>
+    <color name="title_fouse_n">#FFD4B483</color>
+    <color name="color_1890FF">#FF3A3F4A</color>
+    <color name="color_FFB800">#FF7A6449</color>
+    <color name="color_00FF0A">#FFD4B483</color>
+    <color name="color_CBF46A">#FFE6D3B0</color>
+    <color name="color_FF90CA09">#FFB89B6E</color>
+    <color name="color_BD0CADE2">#BFA8875A</color>
+    <color name="color_FF0057">#FFA8875A</color>
+    <color name="color_FF5F00">#FFA8875A</color>
+    <color name="color_00796B">#FF5A5550</color>
+    <color name="color_FFB6C1">#FFE6C99A</color>
+    <color name="color_3D3D3D">#CC1A1A1E</color>
+    <color name="color_32364E">#FF1A1A1E</color>
+    <color name="color_6632364E">#661A1A1E</color>
+    <color name="color_CCFFFFFF">#CCF2EDE4</color>
+    <color name="color_0CADE2">#FFC9A970</color>
+    <color name="color_6CFFFFFF">#6CF2EDE4</color>
+    <color name="color_66000000">#660E0E10</color>
+    <color name="color_99000000">#B30E0E10</color>
+    <color name="color_FFFFFF_50">#80F2EDE4</color>
+    <color name="color_CC000000">#CC0E0E10</color>
+    <color name="color_000000_30">#480E0E10</color>
+    <color name="color_02F8E1">#FFD4B483</color>
+    <color name="color_353744">#FF232328</color>
+    <color name="color_CC353744">#CC232328</color>
+    <color name="color_6C3D3D3D">#801A1A1E</color>
+    <color name="color_BBFFFFFF">#BBF2EDE4</color>
+    <color name="color_FFFFFF">#FFFFFFFF</color>
+    <color name="color_33FFFFFF">#33F2EDE4</color>
+    <color name="color_99FFFFFF">#4D0E0E10</color>
+    <color name="color_59353744">#59232328</color>
+    <color name="color_80FF0057">#66D4B483</color>
+    <color name="color_000000_60">#990E0E10</color>
+    <color name="color_dialog_bg">#880E0E10</color>
+    <color name="color_scrollview_bg">#440E0E10</color>
+    <color name="color_text_primary">#FFF2EDE4</color>
+
+    <!-- Unified dialog palette. Change these to update dialog surfaces globally. -->
+    <color name="dialog_panel_bg">#E6161618</color>
+    <color name="dialog_panel_stroke">#40D4B483</color>
+    <color name="dialog_control_bg">#80232328</color>
+    <color name="dialog_control_bg_focused">#CCA8875A</color>
+    <color name="dialog_control_stroke">#22F2EDE4</color>
+    <color name="dialog_control_stroke_focused">#FFE6C99A</color>
+    <color name="dialog_input_bg">#66232328</color>
+    <color name="dialog_text_primary">#FFFFFFFF</color>
+    <color name="dialog_text_hint">#80F2EDE4</color>
+</resources>

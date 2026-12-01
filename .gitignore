@@ -1,0 +1,35 @@
+# 签名文件和本机配置（含签名密码），不上传
+/keystore/
+*.jks
+*.keystore
+keystore.properties
+local.properties
+
+# 安装包、下载的原版源码、备份、日志、自测截图
+/release/
+/_dl/
+/backups/
+/build-logs/
+/selftest/
+/src-alt/
+*.apk
+*.aab
+
+# 第一天试改、没有编译过的 FongMi 版本（127MB）；要一起上传就删掉这一行
+/src/TV-fongmi/
+
+# 构建输出和缓存
+build/
+.gradle/
+.cxx/
+.externalNativeBuild/
+proguardMapping.txt
+__pycache__/
+*.pyc
+node_modules/
+.idea/
+*.iml
+.DS_Store
+
+# 上传脚本
+/push-to-github.sh

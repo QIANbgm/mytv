@@ -1,0 +1,4 @@
+<resources>
+    <!-- SearchActivity only attaches the remote keyboard when the layout contains it. -->
+    <item type="id" name="keyBoardRoot" />
+</resources>

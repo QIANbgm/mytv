@@ -1,0 +1,125 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent" android:layout_height="match_parent" android:background="#141519">
+
+    <LinearLayout android:id="@+id/llLayout" android:orientation="vertical"
+        android:layout_width="match_parent" android:layout_height="match_parent">
+
+        <LinearLayout android:id="@+id/topLayout" android:orientation="horizontal"
+            android:layout_width="match_parent" android:layout_height="52dp"
+            android:paddingLeft="6dp" android:paddingRight="12dp" android:gravity="center_vertical">
+            <ImageButton android:id="@android:id/home"
+                android:layout_width="44dp" android:layout_height="44dp" android:padding="13dp"
+                android:scaleType="fitCenter" android:src="@drawable/icon_back"
+                android:background="?android:attr/selectableItemBackground" android:contentDescription="返回"/>
+            <TextView android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content"
+                android:text="影片详情" android:textColor="#F3EEE5" android:textSize="16sp" android:textStyle="bold"/>
+            <TextView android:id="@id/phone_cast" android:layout_width="wrap_content"
+                android:layout_height="48dp" android:minWidth="60dp" android:gravity="center"
+                android:text="投屏" android:contentDescription="查找投屏设备" android:textSize="14sp"
+                android:textColor="@color/accent_gold" android:background="?android:attr/selectableItemBackground"/>
+            <TextView android:id="@+id/tvCollect" android:layout_width="wrap_content"
+                android:layout_height="48dp" android:minWidth="58dp" android:gravity="center"
+                android:text="加入收藏" android:textSize="14sp" android:textColor="@color/accent_gold"
+                android:background="?android:attr/selectableItemBackground"/>
+        </LinearLayout>
+
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:layout_width="match_parent" android:layout_height="wrap_content" android:background="#0B0C0F">
+            <FrameLayout android:id="@+id/thumbContainer" android:layout_width="0dp" android:layout_height="0dp"
+                app:layout_constraintLeft_toLeftOf="parent" app:layout_constraintRight_toRightOf="parent"
+                app:layout_constraintTop_toTopOf="parent" app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintDimensionRatio="H,16:9">
+                <ImageView android:id="@+id/ivThumb" android:layout_width="match_parent"
+                    android:layout_height="match_parent" android:scaleType="fitCenter"/>
+            </FrameLayout>
+            <View android:id="@+id/previewPlayerPlace" android:layout_width="0dp" android:layout_height="0dp"
+                app:layout_constraintLeft_toLeftOf="parent" app:layout_constraintRight_toRightOf="parent"
+                app:layout_constraintTop_toTopOf="parent" app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintDimensionRatio="H,16:9"/>
+        </androidx.constraintlayout.widget.ConstraintLayout>
+
+        <androidx.core.widget.NestedScrollView android:layout_width="match_parent" android:layout_height="0dp"
+            android:layout_weight="1" android:fillViewport="true" android:scrollbars="none">
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:paddingLeft="18dp" android:paddingTop="18dp" android:paddingRight="18dp"
+                android:paddingBottom="24dp" android:orientation="vertical" android:focusableInTouchMode="true">
+
+                <TextView android:id="@+id/tvName" android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:textSize="24sp" android:textStyle="bold" android:textColor="#F6F2EB"
+                    android:ellipsize="end" android:maxLines="2"/>
+                <HorizontalScrollView android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:layout_marginTop="6dp" android:scrollbars="none">
+                    <LinearLayout android:layout_width="wrap_content" android:layout_height="wrap_content"
+                        android:orientation="horizontal">
+                        <TextView android:id="@+id/tvYear" style="@style/PhoneDetailCaption"/>
+                        <TextView android:id="@+id/tvArea" style="@style/PhoneDetailCaption"/>
+                        <TextView android:id="@+id/tvType" style="@style/PhoneDetailCaption"/>
+                        <TextView android:id="@+id/tvLang" style="@style/PhoneDetailCaption"/>
+                        <TextView android:id="@+id/tvSite" style="@style/PhoneDetailCaption"/>
+                    </LinearLayout>
+                </HorizontalScrollView>
+                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:layout_marginTop="16dp" android:orientation="horizontal">
+                    <TextView android:id="@+id/tvPlay" style="@style/PhoneDetailAction"
+                        android:background="@drawable/phone_detail_primary" android:textColor="#231B10"
+                        android:textStyle="bold" android:text="立即播放"/>
+                    <TextView android:id="@+id/tvQuickSearch" style="@style/PhoneDetailAction"
+                        android:layout_marginLeft="8dp" android:text="快速搜索"/>
+                    <TextView android:id="@+id/tvChangeSource" style="@style/PhoneDetailAction"
+                        android:layout_marginLeft="8dp" android:text="切换来源"/>
+                </LinearLayout>
+
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:layout_marginTop="24dp" android:text="播放选集" android:textStyle="bold"
+                    android:textColor="#F3EEE5" android:textSize="18sp"/>
+                <LinearLayout android:id="@+id/mEmptyPlaylist" android:layout_width="match_parent"
+                    android:layout_height="48dp" android:gravity="center_vertical" android:visibility="gone">
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                        android:text="暂无播放数据" android:textColor="#B8B4B0" android:textSize="14sp"/>
+                </LinearLayout>
+                <com.owen.tvrecyclerview.widget.TvRecyclerView android:id="@+id/mGridViewFlag"
+                    android:layout_width="match_parent" android:layout_height="44dp" android:layout_marginTop="4dp"/>
+                <LinearLayout android:id="@+id/mSeriesGroupTv" android:layout_width="match_parent"
+                    android:layout_height="48dp" android:gravity="center_vertical" android:orientation="horizontal"
+                    android:visibility="gone">
+                    <TextView android:id="@+id/mSeriesSortTv" android:layout_width="64dp" android:layout_height="44dp"
+                        android:gravity="center" android:text="正序" android:textColor="#ECE7DE" android:textSize="13sp"
+                        android:background="@drawable/phone_detail_button"/>
+                    <com.owen.tvrecyclerview.widget.TvRecyclerView android:id="@+id/mSeriesGroupView"
+                        android:layout_width="0dp" android:layout_weight="1" android:layout_height="44dp"
+                        android:layout_marginLeft="8dp"/>
+                </LinearLayout>
+                <com.owen.tvrecyclerview.widget.TvRecyclerView android:id="@+id/mGridViewQuality"
+                    android:layout_width="match_parent" android:layout_height="44dp" android:visibility="gone"/>
+                <com.owen.tvrecyclerview.widget.TvRecyclerView android:id="@+id/mGridView"
+                    android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:layout_marginTop="4dp" android:nestedScrollingEnabled="true"/>
+
+                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:orientation="horizontal" android:gravity="center_vertical" android:layout_marginTop="10dp">
+                    <TextView android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content"
+                        android:text="剧情简介" android:textColor="#F3EEE5" android:textSize="18sp" android:textStyle="bold"/>
+                    <TextView android:id="@+id/tvDesc" android:layout_width="64dp" android:layout_height="44dp"
+                        android:gravity="right|center_vertical" android:text="展开" android:textSize="14sp"
+                        android:textColor="@color/accent_gold" android:background="?android:attr/selectableItemBackground"/>
+                </LinearLayout>
+                <TextView android:id="@+id/tvDes" android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:textColor="#C4C1BA" android:textSize="15sp" android:lineSpacingExtra="4dp"
+                    android:maxLines="4" android:ellipsize="end"/>
+                <TextView android:id="@+id/tvDirector" style="@style/PhoneDetailCaption" android:layout_marginTop="10dp"/>
+                <TextView android:id="@+id/tvActor" style="@style/PhoneDetailCaption" android:layout_marginTop="3dp"/>
+                <TextView android:id="@+id/tvPlayUrl" style="@style/PhoneDetailCaption" android:minHeight="44dp"
+                    android:gravity="center_vertical" android:layout_width="match_parent"/>
+            </LinearLayout>
+        </androidx.core.widget.NestedScrollView>
+    </LinearLayout>
+
+    <androidx.fragment.app.FragmentContainerView android:id="@+id/previewPlayer"
+        android:layout_width="match_parent" android:layout_height="0dp" android:layout_marginTop="52dp"
+        android:background="@android:color/black" android:visibility="gone"/>
+    <View android:id="@+id/previewPlayerBlock"
+        android:layout_width="match_parent" android:layout_height="0dp" android:layout_marginTop="52dp"
+        android:contentDescription="播放或暂停" android:focusable="true" android:visibility="gone"/>
+</FrameLayout>

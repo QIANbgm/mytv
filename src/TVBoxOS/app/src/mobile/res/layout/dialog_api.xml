@@ -1,0 +1,139 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content">
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="16dp"
+        android:background="#1A1B1D">
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:textSize="20sp"
+            android:textStyle="bold"
+            android:textColor="#F3EFE8"
+            android:text="配置内容来源" />
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:textSize="14sp"
+            android:textColor="#D9BE92"
+            android:textStyle="bold"
+            android:layout_marginTop="14dp"
+            android:layout_marginBottom="6dp"
+            android:text="点播地址" />
+        <EditText
+            android:layout_width="match_parent"
+            android:layout_height="48dp"
+            android:id="@+id/input"
+            android:singleLine="true"
+            android:paddingLeft="14dp"
+            android:paddingRight="14dp"
+            android:textSize="16sp"
+            android:textColor="#F3EFE8"
+            android:textColorHint="#B2ADA6"
+            android:hint="输入或粘贴配置地址"
+            android:background="@drawable/phone_search_surface"
+            android:imeOptions="actionNext|flagNoExtractUi"
+            android:inputType="textUri" />
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="46dp"
+            android:id="@+id/inputSubmit"
+            android:gravity="center"
+            android:paddingLeft="14dp"
+            android:paddingRight="14dp"
+            android:textSize="15sp"
+            android:textColor="#D9BE92"
+            android:background="@drawable/phone_search_surface"
+            android:focusable="true"
+            android:text="选择本地文件" />
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:textSize="14sp"
+            android:textColor="#D9BE92"
+            android:textStyle="bold"
+            android:layout_marginTop="14dp"
+            android:layout_marginBottom="6dp"
+            android:text="直播地址" />
+        <EditText
+            android:layout_width="match_parent"
+            android:layout_height="48dp"
+            android:id="@+id/inputLive"
+            android:singleLine="true"
+            android:paddingLeft="14dp"
+            android:paddingRight="14dp"
+            android:textSize="16sp"
+            android:textColor="#F3EFE8"
+            android:textColorHint="#B2ADA6"
+            android:hint="输入或粘贴配置地址"
+            android:background="@drawable/phone_search_surface"
+            android:imeOptions="actionDone|flagNoExtractUi"
+            android:inputType="textUri" />
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal">
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="46dp"
+                android:id="@+id/inputSubmitLive"
+                android:gravity="center"
+                android:paddingLeft="14dp"
+                android:paddingRight="14dp"
+                android:textSize="15sp"
+                android:textColor="#D9BE92"
+                android:background="@drawable/phone_search_surface"
+                android:focusable="true"
+                android:text="选择本地文件" />
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="46dp"
+                android:id="@+id/apiHistory"
+                android:gravity="center"
+                android:paddingLeft="14dp"
+                android:paddingRight="14dp"
+                android:textSize="15sp"
+                android:textColor="#D9BE92"
+                android:background="@drawable/phone_search_surface"
+                android:focusable="true"
+                android:text="历史地址" />
+        </LinearLayout>
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="end"
+            android:layout_marginTop="18dp">
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="46dp"
+                android:id="@+id/storagePermission"
+                android:gravity="center"
+                android:paddingLeft="14dp"
+                android:paddingRight="14dp"
+                android:textSize="15sp"
+                android:textColor="#D9BE92"
+                android:background="@drawable/phone_search_surface"
+                android:focusable="true"
+                android:text="存储权限" />
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="46dp"
+                android:id="@+id/inputConfirm"
+                android:gravity="center"
+                android:paddingLeft="14dp"
+                android:paddingRight="14dp"
+                android:textSize="15sp"
+                android:textColor="#1C1B1A"
+                android:background="@drawable/phone_search_action"
+                android:focusable="true"
+                android:layout_marginLeft="12dp"
+                android:text="保存配置" />
+        </LinearLayout>
+    </LinearLayout>
+</ScrollView>

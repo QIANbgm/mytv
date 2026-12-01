@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical">
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="62dp"
+        android:orientation="horizontal"
+        android:gravity="center_vertical">
+        <TextView
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:id="@android:id/home"
+            android:contentDescription="返回"
+            android:clickable="true"
+            android:focusable="true"
+            android:gravity="center"
+            android:textColor="#F3EFE8"
+            android:textSize="32sp"
+            android:background="?android:attr/selectableItemBackground"
+            android:text="‹" />
+        <TextView
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:id="@+id/mSearchTitle"
+            android:layout_weight="1"
+            android:gravity="center_vertical"
+            android:textSize="17sp"
+            android:textColor="#F3EFE8"
+            android:maxLines="2" />
+    </LinearLayout>
+    <com.owen.tvrecyclerview.widget.TvRecyclerView
+        android:layout_width="match_parent"
+        android:layout_height="48dp"
+        android:id="@+id/mGridViewWordFenci"
+        android:paddingLeft="16dp"
+        android:paddingRight="16dp" />
+    <com.owen.tvrecyclerview.widget.TvRecyclerView
+        android:layout_width="match_parent"
+        android:layout_height="48dp"
+        android:id="@+id/mGridViewWord"
+        android:paddingLeft="16dp"
+        android:paddingRight="16dp" />
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:id="@+id/llLayout"
+        android:orientation="vertical"
+        android:layout_weight="1"
+        android:paddingLeft="12dp"
+        android:paddingRight="12dp">
+        <FrameLayout android:layout_width="match_parent" android:layout_height="match_parent">
+            <com.owen.tvrecyclerview.widget.TvRecyclerView
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:id="@+id/mGridView"
+                android:visibility="invisible" />
+            <com.owen.tvrecyclerview.widget.TvRecyclerView
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:id="@+id/mGridViewFilter"
+                android:visibility="invisible" />
+        </FrameLayout>
+    </LinearLayout>
+</LinearLayout>

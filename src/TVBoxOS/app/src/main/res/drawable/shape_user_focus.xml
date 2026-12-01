@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 海报卡片：焦点时香槟金描边 + 极淡金底；非焦点为石墨卡片底 -->
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:state_focused="true">
+        <shape>
+            <corners android:radius="12mm" />
+            <stroke android:width="3mm" android:color="@color/focus_stroke" />
+            <solid android:color="@color/focus_fill" />
+        </shape>
+    </item>
+    <item android:state_focused="false">
+        <shape>
+            <corners android:radius="12mm" />
+            <solid android:color="@color/color_6C3D3D3D" />
+        </shape>
+    </item>
+</selector>

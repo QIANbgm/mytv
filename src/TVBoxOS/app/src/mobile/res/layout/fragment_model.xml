@@ -1,0 +1,359 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:fillViewport="true">
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:paddingLeft="16dp"
+        android:paddingRight="16dp"
+        android:paddingBottom="24dp">
+        <LinearLayout
+            style="@style/phone_settings_row"
+            android:id="@+id/llDebug"
+            android:visibility="gone">
+            <TextView style="@style/phone_settings_label" android:text="调试模式" />
+            <TextView style="@style/phone_settings_value" android:id="@+id/tvDebugOpen" />
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginLeft="8dp"
+                android:textColor="#D9BE92"
+                android:textSize="19sp"
+                android:text="›" />
+        </LinearLayout>
+        <TextView style="@style/phone_settings_group" android:text="内容来源" />
+        <LinearLayout style="@style/phone_settings_row" android:id="@+id/llApi">
+            <TextView style="@style/phone_settings_label" android:text="配置地址" />
+            <TextView style="@style/phone_settings_value" android:id="@+id/tvApi" />
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginLeft="8dp"
+                android:textColor="#D9BE92"
+                android:textSize="19sp"
+                android:text="›" />
+        </LinearLayout>
+        <LinearLayout style="@style/phone_settings_row" android:id="@+id/llApiHistory">
+            <TextView style="@style/phone_settings_label" android:text="配置历史" />
+            <TextView style="@style/phone_settings_value" android:id="@+id/tvMediaCodec1" />
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginLeft="8dp"
+                android:textColor="#D9BE92"
+                android:textSize="19sp"
+                android:text="›" />
+        </LinearLayout>
+        <LinearLayout
+            style="@style/phone_settings_row"
+            android:id="@+id/llApiLine"
+            android:visibility="gone">
+            <TextView style="@style/phone_settings_label" android:text="线路选择" />
+            <TextView style="@style/phone_settings_value" android:id="@+id/tvApiLine" />
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginLeft="8dp"
+                android:textColor="#D9BE92"
+                android:textSize="19sp"
+                android:text="›" />
+        </LinearLayout>
+        <LinearLayout style="@style/phone_settings_row" android:id="@+id/llHomeApi">
+            <TextView style="@style/phone_settings_label" android:text="首页站源" />
+            <TextView style="@style/phone_settings_value" android:id="@+id/tvHomeApi" />
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginLeft="8dp"
+                android:textColor="#D9BE92"
+                android:textSize="19sp"
+                android:text="›" />
+        </LinearLayout>
+        <LinearLayout style="@style/phone_settings_row" android:id="@+id/tvHomeLive">
+            <TextView style="@style/phone_settings_label" android:text="下次进入" />
+            <TextView style="@style/phone_settings_value" android:id="@+id/tvHomeText" />
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginLeft="8dp"
+                android:textColor="#D9BE92"
+                android:textSize="19sp"
+                android:text="›" />
+        </LinearLayout>
+        <TextView style="@style/phone_settings_group" android:text="浏览与搜索" />
+        <LinearLayout style="@style/phone_settings_row" android:id="@+id/llHomeRec">
+            <TextView style="@style/phone_settings_label" android:text="首页推荐" />
+            <TextView style="@style/phone_settings_value" android:id="@+id/tvHomeRec" />
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginLeft="8dp"
+                android:textColor="#D9BE92"
+                android:textSize="19sp"
+                android:text="›" />
+        </LinearLayout>
+        <LinearLayout style="@style/phone_settings_row" android:id="@+id/llHomeRecStyle">
+            <TextView style="@style/phone_settings_label" android:text="首页多行" />
+            <TextView style="@style/phone_settings_value" android:id="@+id/showRecStyleText" />
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginLeft="8dp"
+                android:textColor="#D9BE92"
+                android:textSize="19sp"
+                android:text="›" />
+        </LinearLayout>
+        <LinearLayout style="@style/phone_settings_row" android:id="@+id/llSearchView">
+            <TextView style="@style/phone_settings_label" android:text="搜索展示" />
+            <TextView style="@style/phone_settings_value" android:id="@+id/tvSearchView" />
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginLeft="8dp"
+                android:textColor="#D9BE92"
+                android:textSize="19sp"
+                android:text="›" />
+        </LinearLayout>
+        <LinearLayout style="@style/phone_settings_row" android:id="@+id/showFastSearch">
+            <TextView style="@style/phone_settings_label" android:text="聚合搜索" />
+            <TextView style="@style/phone_settings_value" android:id="@+id/showFastSearchText" />
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginLeft="8dp"
+                android:textColor="#D9BE92"
+                android:textSize="19sp"
+                android:text="›" />
+        </LinearLayout>
+        <TextView style="@style/phone_settings_group" android:text="播放" />
+        <LinearLayout style="@style/phone_settings_row" android:id="@+id/llPlay">
+            <TextView style="@style/phone_settings_label" android:text="播放器" />
+            <TextView style="@style/phone_settings_value" android:id="@+id/tvPlay" />
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginLeft="8dp"
+                android:textColor="#D9BE92"
+                android:textSize="19sp"
+                android:text="›" />
+        </LinearLayout>
+        <LinearLayout style="@style/phone_settings_row" android:id="@+id/llMediaCodec">
+            <TextView style="@style/phone_settings_label" android:text="IJK解码方式" />
+            <TextView style="@style/phone_settings_value" android:id="@+id/tvMediaCodec" />
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginLeft="8dp"
+                android:textColor="#D9BE92"
+                android:textSize="19sp"
+                android:text="›" />
+        </LinearLayout>
+        <LinearLayout style="@style/phone_settings_row" android:id="@+id/m3u8Ad">
+            <TextView style="@style/phone_settings_label" android:text="去广告" />
+            <TextView style="@style/phone_settings_value" android:id="@+id/m3u8AdText" />
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginLeft="8dp"
+                android:textColor="#D9BE92"
+                android:textSize="19sp"
+                android:text="›" />
+        </LinearLayout>
+        <LinearLayout style="@style/phone_settings_row" android:id="@+id/danmuOpen">
+            <TextView style="@style/phone_settings_label" android:text="弹幕" />
+            <TextView style="@style/phone_settings_value" android:id="@+id/danmuOpenText" />
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginLeft="8dp"
+                android:textColor="#D9BE92"
+                android:textSize="19sp"
+                android:text="›" />
+        </LinearLayout>
+        <LinearLayout style="@style/phone_settings_row" android:id="@+id/danmuApi">
+            <TextView style="@style/phone_settings_label" android:text="弹幕地址" />
+            <TextView style="@style/phone_settings_value" android:id="@+id/danmuApiText" />
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginLeft="8dp"
+                android:textColor="#D9BE92"
+                android:textSize="19sp"
+                android:text="›" />
+        </LinearLayout>
+        <LinearLayout style="@style/phone_settings_row" android:id="@+id/llRender">
+            <TextView style="@style/phone_settings_label" android:text="渲染方式" />
+            <TextView style="@style/phone_settings_value" android:id="@+id/tvRenderType" />
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginLeft="8dp"
+                android:textColor="#D9BE92"
+                android:textSize="19sp"
+                android:text="›" />
+        </LinearLayout>
+        <LinearLayout style="@style/phone_settings_row" android:id="@+id/autoSwitchLine">
+            <TextView style="@style/phone_settings_label" android:text="自动换线" />
+            <TextView style="@style/phone_settings_value" android:id="@+id/autoSwitchLineText" />
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginLeft="8dp"
+                android:textColor="#D9BE92"
+                android:textSize="19sp"
+                android:text="›" />
+        </LinearLayout>
+        <LinearLayout style="@style/phone_settings_row" android:id="@+id/llDns">
+            <TextView style="@style/phone_settings_label" android:text="安全DNS" />
+            <TextView style="@style/phone_settings_value" android:id="@+id/tvDns" />
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginLeft="8dp"
+                android:textColor="#D9BE92"
+                android:textSize="19sp"
+                android:text="›" />
+        </LinearLayout>
+        <LinearLayout style="@style/phone_settings_row" android:id="@+id/llParseWebVew">
+            <TextView style="@style/phone_settings_label" android:text="嗅探Webview" />
+            <TextView style="@style/phone_settings_value" android:id="@+id/tvParseWebView" />
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginLeft="8dp"
+                android:textColor="#D9BE92"
+                android:textSize="19sp"
+                android:text="›" />
+        </LinearLayout>
+        <LinearLayout style="@style/phone_settings_row" android:id="@+id/llHistoryMerge">
+            <TextView style="@style/phone_settings_label" android:text="历史合并" />
+            <TextView style="@style/phone_settings_value" android:id="@+id/tvHistoryMerge" />
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginLeft="8dp"
+                android:textColor="#D9BE92"
+                android:textSize="19sp"
+                android:text="›" />
+        </LinearLayout>
+        <LinearLayout style="@style/phone_settings_row" android:id="@+id/llHistoryNum">
+            <TextView style="@style/phone_settings_label" android:text="历史记录" />
+            <TextView style="@style/phone_settings_value" android:id="@+id/tvHistoryNum" />
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginLeft="8dp"
+                android:textColor="#D9BE92"
+                android:textSize="19sp"
+                android:text="›" />
+        </LinearLayout>
+        <TextView style="@style/phone_settings_group" android:text="通用" />
+        <LinearLayout style="@style/phone_settings_row" android:id="@+id/llWp">
+            <TextView style="@style/phone_settings_label" android:text="换张壁纸" />
+            <Space
+                android:layout_width="0dp"
+                android:layout_height="1dp"
+                android:layout_weight="1" />
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginLeft="8dp"
+                android:textColor="#D9BE92"
+                android:textSize="19sp"
+                android:text="›" />
+        </LinearLayout>
+        <LinearLayout style="@style/phone_settings_row" android:id="@+id/llWpRecovery">
+            <TextView style="@style/phone_settings_label" android:text="重置壁纸" />
+            <Space
+                android:layout_width="0dp"
+                android:layout_height="1dp"
+                android:layout_weight="1" />
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginLeft="8dp"
+                android:textColor="#D9BE92"
+                android:textSize="19sp"
+                android:text="›" />
+        </LinearLayout>
+        <LinearLayout style="@style/phone_settings_row" android:id="@+id/llScale">
+            <TextView style="@style/phone_settings_label" android:text="画面缩放" />
+            <TextView style="@style/phone_settings_value" android:id="@+id/tvScaleType" />
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginLeft="8dp"
+                android:textColor="#D9BE92"
+                android:textSize="19sp"
+                android:text="›" />
+        </LinearLayout>
+        <LinearLayout style="@style/phone_settings_row" android:id="@+id/showPreview">
+            <TextView style="@style/phone_settings_label" android:text="窗口预览" />
+            <TextView style="@style/phone_settings_value" android:id="@+id/showPreviewText" />
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginLeft="8dp"
+                android:textColor="#D9BE92"
+                android:textSize="19sp"
+                android:text="›" />
+        </LinearLayout>
+        <LinearLayout style="@style/phone_settings_row" android:id="@+id/llIjkCachePlay">
+            <TextView style="@style/phone_settings_label" android:text="IJK缓存" />
+            <TextView style="@style/phone_settings_value" android:id="@+id/tvIjkCachePlay" />
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginLeft="8dp"
+                android:textColor="#D9BE92"
+                android:textSize="19sp"
+                android:text="›" />
+        </LinearLayout>
+        <LinearLayout style="@style/phone_settings_row" android:id="@+id/llClearCache">
+            <TextView style="@style/phone_settings_label" android:text="清空缓存" />
+            <Space
+                android:layout_width="0dp"
+                android:layout_height="1dp"
+                android:layout_weight="1" />
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginLeft="8dp"
+                android:textColor="#D9BE92"
+                android:textSize="19sp"
+                android:text="›" />
+        </LinearLayout>
+        <LinearLayout style="@style/phone_settings_row" android:id="@+id/llBackup">
+            <TextView style="@style/phone_settings_label" android:text="数据备份" />
+            <Space
+                android:layout_width="0dp"
+                android:layout_height="1dp"
+                android:layout_weight="1" />
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginLeft="8dp"
+                android:textColor="#D9BE92"
+                android:textSize="19sp"
+                android:text="›" />
+        </LinearLayout>
+        <LinearLayout style="@style/phone_settings_row" android:id="@+id/llAbout">
+            <TextView style="@style/phone_settings_label" android:text="关于" />
+            <Space
+                android:layout_width="0dp"
+                android:layout_height="1dp"
+                android:layout_weight="1" />
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginLeft="8dp"
+                android:textColor="#D9BE92"
+                android:textSize="19sp"
+                android:text="›" />
+        </LinearLayout>
+    </LinearLayout>
+</ScrollView>

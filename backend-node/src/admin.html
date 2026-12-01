@@ -1,0 +1,433 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MyTV 配置维护</title>
+<style nonce="%%NONCE%%">
+  :root { color-scheme: light; font-family: "Instrument Sans", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif; color: #172825; background: #f1f4f0; }
+  * { box-sizing: border-box; }
+  body { margin: 0; }
+  main { width: min(100% - 36px, 650px); margin: clamp(34px, 13vh, 150px) auto 50px; }
+  header { margin-bottom: 26px; }
+  h1 { margin: 0 0 9px; font-size: clamp(26px, 6vw, 36px); letter-spacing: -.035em; }
+  p { margin: 0; color: #50615c; line-height: 1.65; }
+  form, .panel { padding: clamp(20px, 5vw, 34px); border: 1px solid #d5ded6; border-radius: 14px; background: #fff; }
+  label { display: block; margin-bottom: 9px; font-weight: 650; }
+  input, button { font: inherit; min-height: 47px; border-radius: 8px; }
+  input { display: block; width: 100%; padding: 10px 12px; border: 1px solid #aab9af; color: inherit; background: #fff; }
+  input:focus-visible, button:focus-visible { outline: 3px solid #56987d; outline-offset: 2px; }
+  .hint { margin-top: 8px; font-size: .875rem; }
+  .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 18px; margin-top: 22px; }
+  button { padding: 0 18px; border: 1px solid #145942; background: #145942; color: #fff; font-weight: 650; cursor: pointer; }
+  button:hover { background: #0d4935; }
+  button:disabled { opacity: .6; cursor: default; }
+  .secondary { background: #fff; color: #145942; border-color: #aab9af; }
+  .secondary:hover { background: #eaf2ed; }
+  .panel { margin-top: 20px; }
+  h2 { margin: 0 0 12px; font-size: 1.2rem; }
+  details { margin: 18px 0; }
+  summary { cursor: pointer; font-weight: 650; padding: 5px 0; }
+  #preview-sites { list-style: none; padding: 0; margin: 12px 0 0; max-height: 300px; overflow-y: auto; }
+  #preview-sites li { display: flex; justify-content: space-between; gap: 12px; padding: 10px 0; border-top: 1px solid #e1e7e1; overflow-wrap: anywhere; }
+  #preview-sites span { color: #50615c; font-size: .85rem; flex-shrink: 0; }
+  .copy-row { display: flex; gap: 9px; align-items: center; margin: 8px 0 12px; }
+  .copy-row input { min-width: 0; }
+  .copy-row button { flex-shrink: 0; }
+  .steps { padding-left: 20px; color: #50615c; line-height: 1.7; margin: 12px 0 18px; }
+  .preview-message { margin-top: 12px; font-size: .9rem; }
+  #message { flex: 1 1 230px; font-size: .9rem; }
+  #message[data-error="true"], #auth-message[data-error="true"] { color: #9f2d21; }
+  .field + .field { margin-top: 18px; }
+  #logout { min-height: 36px; margin-top: 18px; padding: 0; border: 0; background: transparent; color: #50615c; font-weight: 500; }
+  dl { margin: 25px 0 0; padding: 18px 0 0; border-top: 1px solid #e1e7e1; font-size: .9rem; }
+  dl > div { display: grid; grid-template-columns: 6rem minmax(0, 1fr); gap: .7rem; margin: 0 0 9px; }
+  dt { color: #50615c; }
+  dd { margin: 0; overflow-wrap: anywhere; }
+  #finder-results { list-style: none; padding: 0; margin: 14px 0 0; }
+  #finder-results li { padding: 12px 0; border-top: 1px solid #e1e7e1; overflow-wrap: anywhere; }
+  #finder-results .row { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+  #finder-results .addr { font-size: .9rem; }
+  #finder-results .meta { color: #50615c; font-size: .82rem; margin-top: 3px; }
+  #finder-results button { min-height: 36px; flex-shrink: 0; }
+  #finder-results li[data-state="adult"] .meta { color: #9f2d21; }
+  #finder-other summary { font-weight: 500; color: #50615c; }
+  [hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>MyTV 配置维护</h1>
+    <p id="intro">正在打开配置维护页…</p>
+  </header>
+  <form id="login" hidden>
+    <div id="code-field" class="field" hidden>
+      <label for="setup-code">首次设置口令</label>
+      <input id="setup-code" name="setup-code" type="text" maxlength="32" spellcheck="false" autocomplete="off" aria-describedby="code-hint">
+      <p id="code-hint" class="hint">在服务器的 MyTV 启动日志里查看，格式如 ABCD-EFGH-JKLM。</p>
+    </div>
+    <div class="field">
+      <label for="password" id="password-label">管理密码</label>
+      <input id="password" name="password" type="password" maxlength="128" required autocomplete="current-password">
+    </div>
+    <div id="confirm-field" class="field" hidden>
+      <label for="confirm-password">再次输入密码</label>
+      <input id="confirm-password" name="confirm-password" type="password" maxlength="128" autocomplete="new-password">
+    </div>
+    <div class="actions">
+      <button id="sign-in" type="submit">登录</button>
+      <p id="auth-message" role="status" aria-live="polite"></p>
+    </div>
+  </form>
+  <form id="settings" hidden>
+    <label for="url">影视仓配置地址</label>
+    <input id="url" name="url" type="text" inputmode="url" spellcheck="false" autocomplete="off" maxlength="4096" placeholder="https://example.com/tv.json" aria-describedby="hint" disabled>
+    <p id="hint" class="hint">先读取片源清单，在自己的手机试用，确认后再发布。留空可预览内置开放电影片库。</p>
+    <div class="actions">
+      <button id="save" type="submit" disabled>读取并预览</button>
+      <p id="message" role="status" aria-live="polite">正在读取配置…</p>
+    </div>
+    <dl id="details" hidden>
+      <div><dt>已发布地址</dt><dd id="published"></dd></div>
+      <div id="resolved-row" hidden><dt>实际配置</dt><dd id="resolved"></dd></div>
+      <div><dt>片源入口</dt><dd id="site-count"></dd></div>
+      <div><dt>更新时间</dt><dd id="saved-at"></dd></div>
+    </dl>
+  </form>
+  <section id="finder" class="panel" hidden aria-labelledby="finder-heading">
+    <h2 id="finder-heading">查找配置地址</h2>
+    <p class="hint">从 GitHub 上近 90 天有更新的 TVBox 和影视仓仓库收集地址，逐个读取并检查片库线路的分类。发现成人内容的配置会被排除。插件线路的内容只能在 App 里试用时查看。</p>
+    <div class="actions">
+      <button id="finder-start" class="secondary" type="button">开始查找</button>
+      <p id="finder-message" role="status" aria-live="polite"></p>
+    </div>
+    <ul id="finder-results"></ul>
+    <details id="finder-other" hidden>
+      <summary id="finder-other-summary"></summary>
+      <ul id="finder-excluded"></ul>
+    </details>
+  </section>
+  <section id="preview" class="panel" hidden aria-labelledby="preview-heading">
+    <h2 id="preview-heading">试用配置</h2>
+    <p id="preview-source"></p>
+    <p id="preview-resolved" class="hint" hidden></p>
+    <details>
+      <summary id="preview-summary">查看片源入口</summary>
+      <ul id="preview-sites"></ul>
+    </details>
+    <label for="preview-url">手机试用地址</label>
+    <div class="copy-row">
+      <input id="preview-url" type="text" readonly>
+      <button id="copy-preview" class="secondary" type="button">复制</button>
+    </div>
+    <ol class="steps">
+      <li>在自己的 MyTV 设置中，将「点播地址」改为手机试用地址。</li>
+      <li>查看分类和片名，搜索影片并试播。插件片源的影片内容需要在 App 中查看。</li>
+      <li>确认效果后，在这里点「发布这份配置」。</li>
+    </ol>
+    <div class="actions">
+      <button id="publish" type="button">发布这份配置</button>
+      <button id="discard" class="secondary" type="button">取消试用</button>
+    </div>
+    <p id="preview-message" class="preview-message" role="status" aria-live="polite"></p>
+    <label for="live-url" class="hint">试用结束后，将手机的点播地址改回正式地址</label>
+    <div class="copy-row">
+      <input id="live-url" type="text" readonly>
+      <button id="copy-live" class="secondary" type="button">复制</button>
+    </div>
+  </section>
+  <button id="logout" type="button" hidden>退出登录</button>
+</main>
+<script nonce="%%NONCE%%">
+  const form = document.querySelector('#settings');
+  const input = document.querySelector('#url');
+  const save = document.querySelector('#save');
+  const message = document.querySelector('#message');
+  const endpoint = '/mytv/admin/config';
+  const login = document.querySelector('#login');
+  const password = document.querySelector('#password');
+  const confirmation = document.querySelector('#confirm-password');
+  const setupCode = document.querySelector('#setup-code');
+  const signIn = document.querySelector('#sign-in');
+  const authMessage = document.querySelector('#auth-message');
+  const logout = document.querySelector('#logout');
+  const intro = document.querySelector('#intro');
+  const previewPanel = document.querySelector('#preview');
+  const publish = document.querySelector('#publish');
+  const discard = document.querySelector('#discard');
+  const previewMessage = document.querySelector('#preview-message');
+  const previewUrl = document.querySelector('#preview-url');
+  const liveUrl = document.querySelector('#live-url');
+  let currentPreview = null;
+  let setup = false;
+
+  function showMessage(text, error = false) {
+    message.textContent = text;
+    message.dataset.error = String(error);
+  }
+
+  function showDetails(data) {
+    document.querySelector('#published').textContent = data.url || '内置开放电影片库';
+    document.querySelector('#resolved').textContent = data.resolvedUrl;
+    document.querySelector('#resolved-row').hidden = !data.resolvedUrl || data.resolvedUrl === data.url;
+    document.querySelector('#site-count').textContent = data.url ? String(data.siteCount) : '1';
+    document.querySelector('#saved-at').textContent = data.savedAt ? new Date(data.savedAt).toLocaleString('zh-CN') : '—';
+    document.querySelector('#details').hidden = false;
+  }
+
+  function showPreview(data) {
+    currentPreview = data;
+    previewPanel.hidden = !data || login.hidden === false;
+    if (!data) return;
+    input.value = data.url;
+    previewUrl.value = data.previewUrl;
+    liveUrl.value = location.origin + '/mytv/config.json';
+    document.querySelector('#preview-source').textContent = data.url || '内置开放电影片库';
+    const resolved = document.querySelector('#preview-resolved');
+    resolved.hidden = !data.resolvedUrl || data.resolvedUrl === data.url;
+    resolved.textContent = '实际读取 ' + data.resolvedUrl;
+    document.querySelector('#preview-summary').textContent = '查看 ' + data.sites.length + ' 个片源入口';
+    const list = document.querySelector('#preview-sites');
+    list.replaceChildren(...data.sites.map(site => {
+      const item = document.createElement('li');
+      item.append(document.createTextNode(site.name));
+      const type = document.createElement('span');
+      const kind = ({ 0: 'XML 片库', 1: 'JSON 片库', 3: '插件片源', 4: '扩展接口' })[site.type] || '其他入口';
+      const check = ({ clean: '已检查', plugin: '需在 App 查看', unchecked: '未能检查' })[site.check];
+      type.textContent = check ? kind + ' · ' + check : kind;
+      item.append(type);
+      return item;
+    }));
+    publish.disabled = data.published;
+    const unchecked = data.sites.filter(site => site.check === 'plugin' || site.check === 'unchecked').length;
+    previewMessage.textContent = (data.published ? '这份配置已发布。试用结束后，请将手机切回正式地址。' : '试用地址已就绪，正在使用正式地址的设备继续读取已发布配置。')
+      + (unchecked ? ' 有 ' + unchecked + ' 个入口无法在服务器检查，试用时请翻看它们的分类。' : '');
+  }
+
+  async function request(options, url = endpoint) {
+    const response = await fetch(url, { cache: 'no-store', ...options });
+    const data = await response.json();
+    if (response.status === 401) showLogin(false);
+    if (!response.ok) throw new Error(data.error || '读取失败，请重试。');
+    return data;
+  }
+
+  function showLogin(needsSetup) {
+    setup = needsSetup;
+    form.hidden = true;
+    previewPanel.hidden = true;
+    finderPanel.hidden = true;
+    clearTimeout(finderTimer);
+    logout.hidden = true;
+    login.hidden = false;
+    intro.textContent = setup ? '首次使用，请设置管理密码。以后可在这里登录并修改配置。' : '登录后可修改手机和电视使用的配置。';
+    document.querySelector('#password-label').textContent = setup ? '设置管理密码' : '管理密码';
+    document.querySelector('#confirm-field').hidden = !setup;
+    document.querySelector('#code-field').hidden = !setup;
+    confirmation.required = setup;
+    setupCode.required = setup;
+    password.minLength = setup ? 8 : 1;
+    password.autocomplete = setup ? 'new-password' : 'current-password';
+    signIn.textContent = setup ? '设置密码并进入' : '登录';
+    password.value = '';
+    confirmation.value = '';
+    setupCode.value = '';
+    authMessage.textContent = '';
+  }
+
+  async function showSettings() {
+    const data = await request();
+    showDetails(data);
+    login.hidden = true;
+    form.hidden = false;
+    logout.hidden = false;
+    intro.textContent = '先预览并试用配置，确认效果后再发布到手机和电视。';
+    showMessage('');
+    save.disabled = false;
+    input.disabled = false;
+    input.value = data.url;
+    showPreview(data.preview);
+    finderPanel.hidden = false;
+    showFinder(await request(undefined, '/mytv/admin/finder'));
+  }
+
+  const finderPanel = document.querySelector('#finder');
+  const finderStart = document.querySelector('#finder-start');
+  const finderMessage = document.querySelector('#finder-message');
+  let finderTimer = null;
+
+  function finderItem(result, usable) {
+    const item = document.createElement('li');
+    item.dataset.state = result.state;
+    const row = document.createElement('div');
+    row.className = 'row';
+    const address = document.createElement('div');
+    address.className = 'addr';
+    address.textContent = result.url;
+    row.append(address);
+    if (usable) {
+      const use = document.createElement('button');
+      use.type = 'button';
+      use.className = 'secondary';
+      use.textContent = '试用';
+      use.addEventListener('click', () => {
+        input.value = result.url;
+        form.requestSubmit();
+        input.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      });
+      row.append(use);
+    }
+    const meta = document.createElement('div');
+    meta.className = 'meta';
+    const from = '来自 ' + result.source + (result.label ? '「' + result.label + '」' : '');
+    meta.textContent = usable
+      ? result.sites + ' 个入口，片库已检查 ' + result.clean + ' 个，插件 ' + result.plugin + ' 个，未能检查 ' + result.unchecked + ' 个。' + from
+      : (result.state === 'duplicate' ? '与 ' + result.duplicateOf + ' 内容相同。' : result.reason) + ' ' + from;
+    item.append(row, meta);
+    return item;
+  }
+
+  function showFinder(data) {
+    clearTimeout(finderTimer);
+    const usable = data.results.filter(result => result.state === 'ok');
+    const other = data.results.filter(result => result.state !== 'ok');
+    document.querySelector('#finder-results').replaceChildren(...usable.map(result => finderItem(result, true)));
+    document.querySelector('#finder-excluded').replaceChildren(...other.map(result => finderItem(result, false)));
+    const adult = other.filter(result => result.state === 'adult').length;
+    document.querySelector('#finder-other').hidden = !other.length;
+    document.querySelector('#finder-other-summary').textContent = '查看排除的 ' + other.length + ' 个地址（含成人内容 ' + adult + ' 个）';
+    finderStart.disabled = data.running;
+    finderMessage.dataset.error = String(Boolean(data.error));
+    if (data.running) {
+      finderMessage.textContent = data.total ? '正在检测 ' + data.done + ' / ' + data.total + '，可能需要几分钟…' : '正在搜索 GitHub…';
+      finderTimer = setTimeout(() => request(undefined, '/mytv/admin/finder').then(showFinder).catch(error => {
+        finderMessage.textContent = error.message;
+      }), 2000);
+    } else if (data.error) {
+      finderMessage.textContent = data.error;
+    } else if (data.finishedAt) {
+      finderMessage.textContent = new Date(data.finishedAt).toLocaleString('zh-CN') + ' 查找完成，可用 ' + usable.length + ' 个。点「试用」读取并预览，确认后再发布。';
+    } else {
+      finderMessage.textContent = '';
+    }
+  }
+
+  finderStart.addEventListener('click', async () => {
+    finderStart.disabled = true;
+    finderMessage.dataset.error = 'false';
+    finderMessage.textContent = '正在搜索 GitHub…';
+    try {
+      showFinder(await request({ method: 'POST', headers: { 'Content-Type': 'application/json' }, body: '{}' }, '/mytv/admin/finder'));
+    } catch (error) {
+      finderMessage.textContent = error.message;
+      finderMessage.dataset.error = 'true';
+      finderStart.disabled = false;
+    }
+  });
+
+  login.addEventListener('submit', async event => {
+    event.preventDefault();
+    authMessage.dataset.error = 'false';
+    if (setup && password.value !== confirmation.value) {
+      authMessage.textContent = '两次输入的密码不一致。';
+      authMessage.dataset.error = 'true';
+      return;
+    }
+    signIn.disabled = true;
+    authMessage.textContent = '正在登录…';
+    try {
+      const body = setup ? { password: password.value, code: setupCode.value } : { password: password.value };
+      await request({ method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) },
+        '/mytv/admin/' + (setup ? 'setup' : 'login'));
+      password.value = '';
+      confirmation.value = '';
+      setupCode.value = '';
+      await showSettings();
+    } catch (error) {
+      authMessage.textContent = error.message;
+      authMessage.dataset.error = 'true';
+    } finally { signIn.disabled = false; }
+  });
+
+  logout.addEventListener('click', async () => {
+    logout.disabled = true;
+    try {
+      await request({ method: 'POST', headers: { 'Content-Type': 'application/json' } }, '/mytv/admin/logout');
+      showLogin(false);
+    } catch (error) { showMessage(error.message, true); }
+    finally { logout.disabled = false; }
+  });
+
+  form.addEventListener('submit', async event => {
+    event.preventDefault();
+    const url = input.value.trim();
+    save.disabled = true;
+    input.disabled = true;
+    showMessage('正在读取配置并检查各条线路，可能需要半分钟…');
+    try {
+      const preview = await request({ method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ url }) }, '/mytv/admin/preview');
+      showPreview(preview);
+      showMessage('预览已就绪。');
+    } catch (error) {
+      showMessage(error.message, true);
+    } finally {
+      save.disabled = false;
+      input.disabled = false;
+    }
+  });
+
+  input.addEventListener('input', () => {
+    if (!currentPreview) return;
+    const changed = input.value.trim() !== currentPreview.url;
+    publish.disabled = changed || currentPreview.published;
+    previewMessage.textContent = changed ? '地址已修改，请先点「读取并预览」。' :
+      currentPreview.published ? '这份配置已发布。' : '确认试用效果后，再发布这份配置。';
+  });
+
+  async function previewAction(action) {
+    if (!currentPreview) return;
+    publish.disabled = true;
+    discard.disabled = true;
+    save.disabled = true;
+    try {
+      const data = await request({ method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ token: currentPreview.token }) }, '/mytv/admin/' + action);
+      if (action === 'publish') {
+        showDetails(data);
+        showPreview({ ...currentPreview, published: true });
+      } else {
+        showPreview(null);
+        showMessage('试用已取消，试用地址已失效。');
+      }
+    } catch (error) {
+      previewMessage.textContent = error.message;
+    } finally {
+      publish.disabled = !currentPreview || currentPreview.published || input.value.trim() !== currentPreview.url;
+      discard.disabled = false;
+      save.disabled = false;
+    }
+  }
+
+  publish.addEventListener('click', () => previewAction('publish'));
+  discard.addEventListener('click', () => previewAction('discard'));
+
+  async function copyAddress(field) {
+    try {
+      await navigator.clipboard.writeText(field.value);
+      previewMessage.textContent = '地址已复制。';
+    } catch {
+      field.focus();
+      field.select();
+      previewMessage.textContent = '请复制已选中的地址。';
+    }
+  }
+  document.querySelector('#copy-preview').addEventListener('click', () => copyAddress(previewUrl));
+  document.querySelector('#copy-live').addEventListener('click', () => copyAddress(liveUrl));
+
+  request(undefined, '/mytv/admin/session').then(async session => {
+    if (session.authenticated) await showSettings();
+    else showLogin(!session.initialized);
+  }).catch(error => { intro.textContent = error.message; });
+</script>
+</body>
+</html>
