@@ -32,6 +32,19 @@ test('official raw fallback stays in the same budget and preserves document base
   assert.equal(calls[1][4]-calls[0][4],5000);
 });
 
+test('a longer budget stretches the total time and the wait between chunks', async (t) => {
+  const calls=[];
+  t.mock.method(network,'_readUrl',async (...args)=>{calls.push(args);return [Buffer.from('{}'),args[0],'application/json'];});
+  const url='https://api.github.com/search/repositories?q=tvbox';
+  const before=performance.now();
+  await network.get(url,1024,{timeout:20000});
+  assert.ok(Math.abs(calls[0][4]-before-20000)<1000);
+  assert.equal(calls[0][6],10000);
+  await network.get(url,1024);
+  assert.equal(calls[1][6],4000);
+  await assert.rejects(network.get(url,1024,{timeout:60000}),/invalid timeout/);
+});
+
 test('samples, unpinned documents and rejected responses never trigger raw retry', async (t) => {
   const rejected=[raw.replace('a'.repeat(40),'main'),raw.replace('config.json','media.ts'),raw+'?key=private',
     raw+'#fragment',raw.replace('/repo/','/%2e%2e/'),raw.replace('repo/config','repo%2fconfig'),

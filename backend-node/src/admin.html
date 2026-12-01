@@ -50,8 +50,6 @@
   #finder-results .addr { font-size: .9rem; }
   #finder-results .meta { color: #50615c; font-size: .82rem; margin-top: 3px; }
   #finder-results button { min-height: 36px; flex-shrink: 0; }
-  #finder-results li[data-state="adult"] .meta { color: #9f2d21; }
-  #finder-other summary { font-weight: 500; color: #50615c; }
   [hidden] { display: none !important; }
 </style>
 </head>
@@ -103,10 +101,6 @@
       <p id="finder-message" role="status" aria-live="polite"></p>
     </div>
     <ul id="finder-results"></ul>
-    <details id="finder-other" hidden>
-      <summary id="finder-other-summary"></summary>
-      <ul id="finder-excluded"></ul>
-    </details>
   </section>
   <section id="preview" class="panel" hidden aria-labelledby="preview-heading">
     <h2 id="preview-heading">试用配置</h2>
@@ -207,6 +201,12 @@
 
   async function request(options, url = endpoint) {
     const response = await fetch(url, { cache: 'no-store', ...options });
+    // Cloudflare answers some requests with its own HTML check page instead of passing them on.
+    if (!(response.headers.get('content-type') || '').includes('application/json')) {
+      throw new Error(response.headers.get('cf-mitigated') === 'challenge'
+        ? '请求被 Cloudflare 安全验证拦下了，没有到达服务器。请刷新页面，通过验证后再试。'
+        : '服务器没有正常回应（HTTP ' + response.status + '），请稍后再试。');
+    }
     const data = await response.json();
     if (response.status === 401) showLogin(false);
     if (!response.ok) throw new Error(data.error || '读取失败，请重试。');
@@ -257,33 +257,27 @@
   const finderMessage = document.querySelector('#finder-message');
   let finderTimer = null;
 
-  function finderItem(result, usable) {
+  function finderItem(result) {
     const item = document.createElement('li');
-    item.dataset.state = result.state;
     const row = document.createElement('div');
     row.className = 'row';
     const address = document.createElement('div');
     address.className = 'addr';
     address.textContent = result.url;
-    row.append(address);
-    if (usable) {
-      const use = document.createElement('button');
-      use.type = 'button';
-      use.className = 'secondary';
-      use.textContent = '试用';
-      use.addEventListener('click', () => {
-        input.value = result.url;
-        form.requestSubmit();
-        input.scrollIntoView({ behavior: 'smooth', block: 'center' });
-      });
-      row.append(use);
-    }
+    const use = document.createElement('button');
+    use.type = 'button';
+    use.className = 'secondary';
+    use.textContent = '试用';
+    use.addEventListener('click', () => {
+      input.value = result.url;
+      form.requestSubmit();
+      input.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    });
+    row.append(address, use);
     const meta = document.createElement('div');
     meta.className = 'meta';
-    const from = '来自 ' + result.source + (result.label ? '「' + result.label + '」' : '');
-    meta.textContent = usable
-      ? result.sites + ' 个入口，片库已检查 ' + result.clean + ' 个，插件 ' + result.plugin + ' 个，未能检查 ' + result.unchecked + ' 个。' + from
-      : (result.state === 'duplicate' ? '与 ' + result.duplicateOf + ' 内容相同。' : result.reason) + ' ' + from;
+    meta.textContent = result.sites + ' 个入口，片库已检查 ' + result.clean + ' 个，插件 ' + result.plugin + ' 个，未能检查 '
+      + result.unchecked + ' 个。来自 ' + result.source + (result.label ? '「' + result.label + '」' : '');
     item.append(row, meta);
     return item;
   }
@@ -291,12 +285,7 @@
   function showFinder(data) {
     clearTimeout(finderTimer);
     const usable = data.results.filter(result => result.state === 'ok');
-    const other = data.results.filter(result => result.state !== 'ok');
-    document.querySelector('#finder-results').replaceChildren(...usable.map(result => finderItem(result, true)));
-    document.querySelector('#finder-excluded').replaceChildren(...other.map(result => finderItem(result, false)));
-    const adult = other.filter(result => result.state === 'adult').length;
-    document.querySelector('#finder-other').hidden = !other.length;
-    document.querySelector('#finder-other-summary').textContent = '查看排除的 ' + other.length + ' 个地址（含成人内容 ' + adult + ' 个）';
+    document.querySelector('#finder-results').replaceChildren(...usable.map(finderItem));
     finderStart.disabled = data.running;
     finderMessage.dataset.error = String(Boolean(data.error));
     if (data.running) {

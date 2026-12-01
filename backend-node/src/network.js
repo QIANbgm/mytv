@@ -145,9 +145,11 @@ const N = module.exports = {
     return `https://api.github.com/repos/${owner}/${repo}/contents/${path}?ref=${commit}`;
   },
 
-  // Resolves to [body, finalUrl, contentType]; rejects only with FetchError.
-  async get(url, limit, { headers } = {}) {
+  // Resolves to [body, finalUrl, contentType]; rejects only with FetchError. timeout is the whole
+  // budget in milliseconds; up to 4 s, or half the budget if longer, may pass between chunks.
+  async get(url, limit, { headers, timeout = 8000 } = {}) {
     if (!(Number.isInteger(limit) && limit >= 1 && limit <= 4 * 1024 * 1024)) throw new FetchError('invalid read limit');
+    if (!(Number.isInteger(timeout) && timeout >= 1000 && timeout <= 30000)) throw new FetchError('invalid timeout');
     const fields = { 'User-Agent': 'okhttp/3.15', 'Accept-Encoding': 'identity' };
     for (const [key, value] of Object.entries(headers || {})) {
       if (!['range', 'accept', 'user-agent'].includes(key.toLowerCase())) throw new FetchError('unsupported request header');
@@ -161,11 +163,12 @@ const N = module.exports = {
       limit = Math.min(limit, Number(m[1]) + 1);
     }
     const start = now();
-    const end = start + 8000;
+    const end = start + timeout;
+    const idle = Math.max(4000, timeout / 2);
     const apiUrl = sample === null ? N._githubDocument(url) : null;
     try {
       // A stalled raw.githubusercontent.com leaves time for GitHub's same-content endpoint.
-      return await N._readUrl(url, limit, fields, sample, apiUrl ? start + 3000 : end, 4);
+      return await N._readUrl(url, limit, fields, sample, apiUrl ? start + 3000 : end, 4, idle);
     } catch (error) {
       if (error instanceof FetchError) throw error;
       if (!apiUrl || now() >= end) throw new FetchError('public HTTP read failed');
@@ -173,7 +176,7 @@ const N = module.exports = {
       const apiHeaders = { Accept: 'application/vnd.github.raw+json', 'Accept-Encoding': 'identity',
         'User-Agent': 'MyTV-config-discovery/1' };
       try {
-        const [data, , contentType] = await N._readUrl(apiUrl, limit, apiHeaders, null, end, 0);
+        const [data, , contentType] = await N._readUrl(apiUrl, limit, apiHeaders, null, end, 0, idle);
         return [data, url, contentType];
       } catch (second) {
         if (second instanceof FetchError) throw second;
@@ -182,13 +185,13 @@ const N = module.exports = {
     }
   },
 
-  async _readUrl(url, limit, fields, sample, end, maxRedirects) {
+  async _readUrl(url, limit, fields, sample, end, maxRedirects, idle = 4000) {
     for (let hop = 0; hop <= maxRedirects; hop++) {
       const checked = await N._target(url, end - now());
       url = checked.url;
       const remaining = end - now();
       if (remaining <= 0) throw new TransportError('fetch timed out');
-      const result = await N._once(new URL(url), checked.addresses, fields, Math.min(4000, remaining), end, limit, sample);
+      const result = await N._once(new URL(url), checked.addresses, fields, Math.min(idle, remaining), end, limit, sample);
       if ('redirect' in result) {
         if (hop === maxRedirects) throw new FetchError('too many redirects');
         if (!result.redirect) throw new FetchError('redirect without location');

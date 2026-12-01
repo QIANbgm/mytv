@@ -201,6 +201,29 @@ test('the finder refuses to restart within a minute and reports an unavailable G
   await finished(finder);
 });
 
+test('a slow GitHub search gets a 20 s budget and one retry; a rate limit is named as such', async () => {
+  const { get: page } = finderWeb();
+  const budgets = [];
+  let drops = 1;
+  const get = async (url, limit, options) => {
+    if (url.startsWith(searchUrl)) {
+      budgets.push(options?.timeout);
+      if (drops-- > 0) throw new network.FetchError('public HTTP read failed');
+    }
+    return page(url, limit, options);
+  };
+  const finder = new ConfigFinder(base, get);
+  finder.start();
+  const status = await finished(finder);
+  assert.equal(status.error, null);
+  assert.equal(status.repos, 2);
+  assert.deepEqual(budgets, [20000, 20000, 20000]);
+
+  const limited = new ConfigFinder(base, async () => { throw new network.FetchError('HTTP 403'); });
+  limited.start();
+  assert.match((await finished(limited)).error, /次数用完/);
+});
+
 test('finder endpoints need a login and the same-origin check', async t => {
   const root = await fs.mkdtemp(path.join(os.tmpdir(), 'mytv-finder-http-'));
   const { get } = finderWeb();

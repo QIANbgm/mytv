@@ -15,6 +15,7 @@ const WORKERS = 4;
 const JOB_SECONDS = 240;
 const MIN_INTERVAL = 60 * 1000;
 const README_LIMIT = 512 * 1024;
+const SEARCH_TIMEOUT = 20000;
 const CONFIG_HEADERS = { 'User-Agent': 'okhttp/3.12.13' };
 const API_HEADERS = { Accept: 'application/vnd.github+json', 'User-Agent': 'MyTV-config-finder/1' };
 const SKIP_HOSTS = /(?:^|\.)(?:github\.com|shields\.io|star-history\.\w+|example\.(?:com|org|net)|t\.me|telegram\.\w+|lanzou\w*\.com|youtube\.com|bilibili\.com)$/i;
@@ -47,27 +48,41 @@ function readmeLinks(text) {
   return out;
 }
 
-async function githubJson(get, url) {
-  const [body] = await get(url, MAX_INPUT, { headers: API_HEADERS });
-  return parseJsonBytes(body);
+// Search answers run to a few hundred KB and GitHub may take several seconds to send them,
+// so they get a longer budget than config reads, and one retry.
+async function searchJson(get, url) {
+  try {
+    const [body] = await get(url, MAX_INPUT, { headers: API_HEADERS, timeout: SEARCH_TIMEOUT });
+    return parseJsonBytes(body);
+  } catch {
+    const [body] = await get(url, MAX_INPUT, { headers: API_HEADERS, timeout: SEARCH_TIMEOUT });
+    return parseJsonBytes(body);
+  }
 }
 
 async function searchRepos(get, today = new Date()) {
   const since = new Date(today.getTime() - RECENT_DAYS * 86400000).toISOString().slice(0, 10);
   const repos = new Map();
   let failures = 0;
+  let limited = false;
   for (const query of QUERIES) {
     const q = encodeURIComponent(query + ' pushed:>' + since + ' archived:false');
     try {
-      const data = await githubJson(get, 'https://api.github.com/search/repositories?q=' + q + '&sort=stars&order=desc&per_page=20');
+      const data = await searchJson(get, 'https://api.github.com/search/repositories?q=' + q + '&sort=stars&order=desc&per_page=20');
       for (const item of Array.isArray(data?.items) ? data.items : []) {
         if (typeof item?.full_name === 'string' && /^[\w.-]+\/[\w.-]+$/.test(item.full_name) && !repos.has(item.full_name)) {
           repos.set(item.full_name, { name: item.full_name, stars: Number(item.stargazers_count) || 0 });
         }
       }
-    } catch { failures++; }
+    } catch (error) {
+      failures++;
+      if (/^HTTP (?:403|429)$/.test(error?.message)) limited = true;
+    }
   }
-  if (failures === QUERIES.length) throw new FinderError('GitHub 搜索暂时不可用，可能是搜索次数已用完，请过几分钟再试。');
+  if (failures === QUERIES.length) {
+    throw new FinderError(limited ? 'GitHub 搜索暂时不可用：搜索次数用完了，请过几分钟再试。'
+      : 'GitHub 搜索暂时不可用：服务器连 GitHub 失败或超时，请过几分钟再试。');
+  }
   return [...repos.values()].sort((a, b) => b.stars - a.stars).slice(0, MAX_REPOS);
 }
 
